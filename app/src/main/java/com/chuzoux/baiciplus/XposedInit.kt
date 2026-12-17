@@ -93,6 +93,9 @@ class XposedInit : IXposedHookLoadPackage {
             XposedBridge.log("$TAG: - 坚持天数: ${config.continueDays}")
 
             // 每个Hook组独立进行异常保护，避免单点失败导致整体崩溃
+            hookSafely("学习日历") {
+                CalendarDisplay.install(lpparam.classLoader) { runtimeConfig.enabled }
+            }
             hookSafely("用户信息") {
                 hookUserRecord(lpparam, config)
             }
@@ -1134,6 +1137,7 @@ class XposedInit : IXposedHookLoadPackage {
                 .create()
 
             dialog.setOnShowListener {
+                fitDialogToScreen(activity, dialog)
                 dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE)
                     .setOnClickListener {
                         if (saveDialogConfig(activity, config, layout)) {
@@ -1287,13 +1291,14 @@ class XposedInit : IXposedHookLoadPackage {
             addInfoRow("作者", "chuzouX")
             addLinkRow("作者主页", "  https://space.chuzoux.top/")
             addLinkRow("作者博客", "  https://chuzoux.top/")
-            addInfoRow("软件当前版本", "1.8.1")
+            addInfoRow("软件当前版本", moduleVersion.takeIf { it != "未知" } ?: "2.0")
 
-            android.app.AlertDialog.Builder(activity)
+            val dialog = android.app.AlertDialog.Builder(activity)
                 .setTitle("关于 BaiCiPLUS")
                 .setView(content)
                 .setPositiveButton("确定", null)
                 .show()
+            fitDialogToScreen(activity, dialog)
 
             XposedBridge.log("$TAG: 已显示关于弹窗")
         } catch (e: Throwable) {
@@ -1320,7 +1325,14 @@ class XposedInit : IXposedHookLoadPackage {
         }
 
         val scrollView = android.widget.ScrollView(activity).apply {
-            addView(layout)
+            isFillViewport = true
+            addView(
+                layout,
+                android.widget.FrameLayout.LayoutParams(
+                    android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                    android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
         }
 
         // 用户头像配置保持在弹窗最上方。
@@ -1467,6 +1479,10 @@ class XposedInit : IXposedHookLoadPackage {
             setPadding(0, dp(4), 0, dp(8))
         })
 
+        layout.addView(android.widget.Button(activity).apply {
+            text = "修改我的日历"
+            setOnClickListener { CalendarEditor(activity).show() }
+        })
         val disableUpdateLayout = android.widget.LinearLayout(activity).apply {
             orientation = android.widget.LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER_VERTICAL
