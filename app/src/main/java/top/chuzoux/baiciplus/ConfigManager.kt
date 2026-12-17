@@ -1,4 +1,4 @@
-package com.chuzoux.baiciplus
+package top.chuzoux.baiciplus
 
 import android.content.Context
 import de.robv.android.xposed.XposedBridge

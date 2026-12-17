@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace 'com.chuzoux.baiciplus'
+    namespace 'top.chuzoux.baiciplus'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.chuzoux.baiciplus"
+        applicationId "top.chuzoux.baiciplus"
         minSdk 24
         targetSdk 34
         versionCode 15

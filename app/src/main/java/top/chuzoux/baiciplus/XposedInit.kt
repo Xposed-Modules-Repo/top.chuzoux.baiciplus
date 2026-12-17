@@ -1,4 +1,4 @@
-package com.chuzoux.baiciplus
+package top.chuzoux.baiciplus
 
 import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.XC_MethodHook
@@ -838,7 +838,7 @@ class XposedInit : IXposedHookLoadPackage {
                     it.className.startsWith("android.") ||
                     it.className.startsWith("java.") ||
                     it.className.startsWith("de.robv.android.xposed.") ||
-                    it.className.startsWith("com.chuzoux.baiciplus.")
+                    it.className.startsWith("top.chuzoux.baiciplus.")
                 }
                 .take(6)
                 .forEach {
@@ -1233,12 +1233,12 @@ class XposedInit : IXposedHookLoadPackage {
             val moduleVersion = try {
                 val packageInfo = if (android.os.Build.VERSION.SDK_INT >= 33) {
                     activity.packageManager.getPackageInfo(
-                        "com.chuzoux.baiciplus",
+                        "top.chuzoux.baiciplus",
                         android.content.pm.PackageManager.PackageInfoFlags.of(0)
                     )
                 } else {
                     @Suppress("DEPRECATION")
-                    activity.packageManager.getPackageInfo("com.chuzoux.baiciplus", 0)
+                    activity.packageManager.getPackageInfo("top.chuzoux.baiciplus", 0)
                 }
                 packageInfo.versionName ?: "未知"
             } catch (_: Throwable) {

@@ -1,4 +1,4 @@
-package com.chuzoux.baiciplus
+package top.chuzoux.baiciplus
 
 import java.util.Random
 

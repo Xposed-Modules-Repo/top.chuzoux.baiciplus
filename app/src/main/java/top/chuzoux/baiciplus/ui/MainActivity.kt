@@ -1,4 +1,4 @@
-package com.chuzoux.baiciplus.ui
+package top.chuzoux.baiciplus.ui
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -15,7 +15,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import com.chuzoux.baiciplus.R
+import top.chuzoux.baiciplus.R
 
 class MainActivity : Activity() {
 

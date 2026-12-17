@@ -1,4 +1,4 @@
-package com.chuzoux.baiciplus
+package top.chuzoux.baiciplus
 
 /**
  * 百词斩 grade 数值与界面年级名称的映射。
